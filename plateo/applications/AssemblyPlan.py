@@ -19,22 +19,13 @@ class AssemblyPlan:
         )
 
     def parts_without_data(self):
-        return {
-            part_name: did_you_mean(part_name, self.parts_data)
-            for part_name in self.all_parts_used()
-            if part_name not in self.parts_data
-        }
+        pass
 
     def assemblies_featuring(self, part):
-        return [name for (name, parts) in self.assemblies.items() if part in parts]
+        pass
 
     def assemblies_with_records(self):
-        return OrderedDict(
-            [
-                (name, [self.get_part_data(p)["record"] for p in parts])
-                for name, parts in self.assemblies.items()
-            ]
-        )
+        pass
 
     def get_part_data(self, part_name):
         if part_name not in self.parts_data:
@@ -48,59 +39,14 @@ class AssemblyPlan:
         return self.parts_data[part_name]
 
     def rename_part(self, part_name, new_name):
-        for name, parts in self.assemblies.items():
-            for i, part in enumerate(parts):
-                if part == part_name:
-                    parts[i] = new_name
-        if self.parts_data is not None:
-            if part_name in self.parts_data:
-                self.parts_data[new_name] = self.parts_data.pop(part_name)
+        pass
 
     @staticmethod
     def from_spreadsheet(filepath=None, dataframe=None, sheet_name=0, header=None):
-        if dataframe is None:
-            if filepath.lower().endswith(".csv"):
-                with open(filepath, "r") as f:
-                    dataframe = pandas.DataFrame(
-                        [line.split(",") for line in f.read().split("\n")]
-                    )
-            elif filepath.lower().endswith(".xls"):
-                dataframe = pandas.read_excel(
-                    filepath, sheet_name=sheet_name, header=header, engine="xlrd"
-                )
-            else:  # xlsx
-                dataframe = pandas.read_excel(
-                    filepath, sheet_name=sheet_name, header=header, engine="openpyxl"
-                )
-        return AssemblyPlan(
-            OrderedDict(
-                [
-                    (
-                        row[0],
-                        [
-                            str(e)
-                            for e in row[1:]
-                            if str(e) not in ["-", "nan", "None", ""]
-                        ],
-                    )
-                    for i, row in dataframe.iterrows()
-                    if str(row[0]).lower()
-                    not in ["nan", "construct name", "construct", "none", ""]
-                ]
-            )
-        )
+        pass
 
     def to_spreadsheet(self, path):
-        with open(path, "w") as f:
-            f.write(
-                "\n".join(
-                    ["construct,parts"]
-                    + [
-                        ",".join([asm] + parts)
-                        for asm, parts in self.assemblies.items()
-                    ]
-                )
-            )
+        pass
 
     def assemblies_per_part(self):
         result = {}

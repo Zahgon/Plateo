@@ -42,10 +42,7 @@ def plate_volumes_from_labcyte_echo_survey(filepath=None):
     )
 
     def volume(well):
-        if "volume_muL" in well.data:
-            return 1e-6 * well.data["volume_muL"]
-        else:
-            return None
+        pass
 
     plate.compute_data_field("volume", volume)
     return plate

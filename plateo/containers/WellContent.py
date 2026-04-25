@@ -33,8 +33,7 @@ class WellContent:
 
     def make_empty(self):
         """Empty the well."""
-        self.volume = 0
-        self.quantities = {}
+        pass
 
     def components_as_string(self, separator=" "):
         """Return a string representation of what's in the well mix."""

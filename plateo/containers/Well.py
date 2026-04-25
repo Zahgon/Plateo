@@ -29,17 +29,11 @@ class Well:
     @property
     def volume(self):
         """Return volume."""
-        return self.content.volume
+        pass
 
     def iterate_sources_tree(self):
         """Iterate through the tree of sources."""
-        for source in self.sources:
-            if isinstance(source, Well):
-                for parent in source.iterate_sources_tree():
-                    yield parent
-            else:
-                yield source
-        yield self
+        pass
 
     def add_content(self, components_quantities, volume=None, unit_volume="L"):
         """Add content to well.
@@ -67,58 +61,28 @@ class Well:
 
     def subtract_content(self, components_quantities, volume=0):
         """Subtract content from well."""
-        if volume > 0:
-            if volume > self.volume:
-                raise TransferError(
-                    (
-                        "Subtraction of %.2e L from %s is impossible."
-                        " Current volume: %.2e L"
-                    )
-                    % (volume, self, self.volume)
-                )
-            self.content.volume -= volume
-        for component, quantity in components_quantities.items():
-            if self.content.quantities[component] == quantity:
-                self.content.quantities.pop(component)
-            else:
-                self.content.quantities[component] -= quantity
+        pass
 
     def empty_completely(self):
         """Empty the well."""
-        self.content.quantities = {}
-        self.content.volume = 0
+        pass
 
     @property
     def coordinates(self):
         """Return (well.row, well.column)."""
-        return (self.row, self.column)
+        pass
 
     @property
     def is_empty(self):
         """Return true if the well's volume is 0."""
-        return self.volume == 0
+        pass
 
     def __repr__(self):
         return "(%s-%s)" % (self.plate.name, self.name)
 
     def pretty_summary(self):
         """Return a summary string of the well."""
-        data = "\n    ".join(
-            [""] + [("%s: %s" % (key, value)) for key, value in self.data.items()]
-        )
-        content = "\n    ".join(
-            [""]
-            + [
-                ("%s: %s" % (key, value))
-                for key, value in self.content.quantities.items()
-            ]
-        )
-        return (
-            "{self}\n"
-            "  Volume: {self.volume}\n"
-            "  Content: {content}\n"
-            "  Metadata: {data}"
-        ).format(self=self, content=content, data=data)
+        pass
 
     def to_dict(self):
         """Convert well to dict."""
@@ -134,7 +98,7 @@ class Well:
 
     def index_in_plate(self, direction="row"):
         """Return the index of the well in the plate."""
-        return self.plate.wellname_to_index(self.name, direction=direction)
+        pass
 
     def is_after(self, other, direction="row"):
         """Return whether this well is located strictly after the other well.
@@ -149,9 +113,7 @@ class Well:
         >>>               if w.is_after(last_occupied_well))
         >>> for well in free_wells: ...
         """
-        well_index = self.index_in_plate(direction=direction)
-        other_index = other.index_in_plate(direction=direction)
-        return well_index > other_index
+        pass
 
     def __lt__(self, other):
         return str(self) < str(other)

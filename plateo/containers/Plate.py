@@ -66,24 +66,15 @@ class Plate:
 
         Raises a NoUniqueWell error if 0 or several wells satisfy the condition.
         """
-        wells = [well for name, well in self.wells.items() if condition(well)]
-        if len(wells) > 1:
-            raise NoUniqueWell("Query returned several wells: %s" % wells)
-        if len(wells) == 0:
-            raise NoUniqueWell("No wells found matching the condition")
-        return wells[0]
+        pass
 
     def find_unique_well_containing(self, query):
         """Return the unique well whose content contains the query."""
-
-        def condition(well):
-            return query in well.content.quantities.keys()
-
-        return self.find_unique_well_by_condition(condition)
+        pass
 
     def list_well_data_fields(self):
         """Return all fields used in well data in the plate."""
-        return sorted(list(set(field for well in self for field in well.data.keys())))
+        pass
 
     # def return_column(self, column_number):
     #     """Return the list of all wells of the plate in the given column."""
@@ -97,7 +88,7 @@ class Plate:
         >>> for well in plate.list_wells_in_column(5):
         >>>      print(well.name)
         """
-        return [well for well in self.iter_wells() if well.column == column_number]
+        pass
 
     # def return_row(self, row):
     #     """Return a list of wellnames for wells a given row.
@@ -119,9 +110,7 @@ class Plate:
         >>>      print(well.name)
 
         """
-        if isinstance(row, str):
-            row = rowname_to_number(row)
-        return [well for well in self.iter_wells() if well.row == row]
+        pass
 
     def list_filtered_wells(self, well_filter):
         """List filtered wells.
@@ -133,7 +122,7 @@ class Plate:
         >>> for well in myplate.list_filtered_wells(well_filter):
         >>>     print( well.name )
         """
-        return list(filter(well_filter, self.wells.values()))
+        pass
 
     def wells_grouped_by(
         self,
@@ -144,24 +133,7 @@ class Plate:
         direction_of_occurence="row",
     ):
         """Return wells grouped by key."""
-        if key is None:
-
-            def key(well):
-                return well.data.get(data_field, None)
-
-        dct = OrderedDict()
-        for well in self.iter_wells(direction=direction_of_occurence):
-            well_key = key(well)
-            if well_key not in dct:
-                dct[well_key] = [well]
-            else:
-                dct[well_key].append(well)
-        if ignore_none:
-            dct.pop(None, None)
-        keys = dct.keys()
-        if sort_keys:
-            keys = sorted(keys)
-        return [(k, dct[k]) for k in keys]
+        pass
 
     def get_well_at_index(self, index, direction="row"):
         """Return the well at the corresponding index.
@@ -229,12 +201,7 @@ class Plate:
 
     def to_pandas_dataframe(self, fields=None, direction="row"):
         """Return a dataframe with the info on each well."""
-        dataframe = pandas.DataFrame.from_records(self.to_dict()["wells"]).T
-        by = ["row", "column"] if direction == "row" else ["column", "row"]
-        dataframe = dataframe.sort_values(by=by)
-        if fields is not None:
-            dataframe = dataframe[fields]
-        return dataframe
+        pass
 
     def __repr__(self):
         return "%s(%s)" % (self.__class__.__name__, self.name)
@@ -258,8 +225,7 @@ class Plate:
 
     def apply_to_wells(self, fun):
         """Run fun(well) for every `name:well` in `self.wells_dict`"""
-        for well in self:
-            fun(well)
+        pass
 
     def compute_data_field(self, field_name, fun, ignore_none=False):
         for well in self:
@@ -268,21 +234,8 @@ class Plate:
                 well.data[field_name] = data
 
     def list_data_field_values(self, data_field, include_none=False):
-        return list(
-            set(
-                [
-                    w.data[data_field]
-                    for w in self.iter_wells()
-                    if data_field in w.data
-                    and (include_none or (w.data[data_field] is not None))
-                ]
-            )
-        )
+        pass
 
     def last_nonempty_well(self, direction="row"):
         """Return the last non-empty well found when traversing the plate."""
-        selected_well = None
-        for well in self.iter_wells(direction=direction):
-            if not well.is_empty:
-                selected_well = well
-        return selected_well
+        pass

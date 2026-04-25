@@ -29,14 +29,4 @@ def plate_from_nanoquant_reads(
     A plate object where wells have attributes ``well.data.concentration``
     (in microg / microL) and a ``well.data.quality`` (log ratio 220 / 230).
     """
-    plate = plate_class()
-    wells = plate.iter_wells(direction=direction)
-    for nanoquant_file in nanoquant_files:
-        dataframe = pandas.read_excel(nanoquant_file, header=None)
-        for i, row in dataframe.iterrows():
-            well = next(wells)
-            well.data["concentration"] = row[0]
-            well.data["concentration_unit"] = "microg / microL"
-            well.data["quality"] = row[1]
-            well.data["quality_label"] = "log ratio 220/230"
-    return plate
+    pass

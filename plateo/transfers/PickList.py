@@ -42,52 +42,15 @@ class PickList:
 
     def to_plain_string(self):
         """Return the list of transfers in human readable format."""
-        return "\n".join(transfer.to_plain_string() for transfer in self.transfers_list)
+        pass
 
     def to_plain_textfile(self, filename):
         """Write the picklist in a file in a human readable format."""
-        with open(filename, "w+") as f:
-            f.write(self.to_plain_string())
+        pass
 
     def simulate(self, content_field="content", inplace=True):
         """Simulate the execution of the picklist."""
-
-        if not inplace:
-            all_plates = set(
-                plate
-                for transfer in self.transfers_list
-                for plate in [
-                    transfer.source_well.plate,
-                    transfer.destination_well.plate,
-                ]
-            )
-            new_plates = {plate: deepcopy(plate) for plate in all_plates}
-
-            new_transfer_list = []
-            for transfer in self.transfers_list:
-                new_source_plate = new_plates[transfer.source_well.plate]
-                new_dest_plate = new_plates[transfer.destination_well.plate]
-                new_source_well = new_source_plate.wells[transfer.source_well.name]
-                new_dest_well = new_dest_plate.wells[transfer.destination_well.name]
-                new_transfer_list.append(
-                    Transfer(
-                        volume=transfer.volume,
-                        source_well=new_source_well,
-                        destination_well=new_dest_well,
-                    )
-                )
-
-            new_picklist = PickList(transfers_list=new_transfer_list)
-            new_picklist.simulate(
-                content_field=content_field,
-                inplace=True,
-            )
-            return new_plates
-
-        else:
-            for transfer in self.transfers_list:
-                transfer.apply()
-            return None
+        pass
 
     def restricted_to(
         self, transfer_filter=None, source_well=None, destination_well=None
@@ -100,19 +63,7 @@ class PickList:
         (transfer)=>True/False that will be used to filter out transfers
         (for which it returns false).
         """
-        if transfer_filter is None:
-
-            def transfer_filter(tr):
-                source_well_is_ok = (source_well is None) or (
-                    source_well == tr.source_well
-                )
-                dest_well_is_ok = (destination_well is None) or (
-                    destination_well == tr.destination_well
-                )
-                return source_well_is_ok and dest_well_is_ok
-
-        transfers = [tr for tr in self.transfers_list if transfer_filter(tr)]
-        return PickList(transfers, data={"parent": self})
+        pass
 
     def sorted_by(self, sorting_method="source_well"):
         """Return a new version of the picklist sorted by some parameter.
@@ -123,7 +74,7 @@ class PickList:
         if not hasattr(sorting_method, "__call__"):
 
             def sorting_method(transfer):
-                return transfer.__dict__[sorting_method]
+                pass
 
         return PickList(
             sorted(self.transfers_list, key=sorting_method), data={"parent": self}
@@ -131,7 +82,7 @@ class PickList:
 
     def total_transferred_volume(self):
         """Return the sum of all volumes from all transfers."""
-        return sum([transfer.volume for transfer in self.transfers_list])
+        pass
 
     def split_by(self, category, sort_key):
         """Split the picklist into a list of picklists, per category.
@@ -143,21 +94,11 @@ class PickList:
         The parameter ``category`` is either the name of a transfer attribute
         or a function f(transfer)=> value which is used to
         """
-        if isinstance(category, str):
-            str_category = category
-
-            def category(t):
-                return t.__dict__[str_category]
-
-        categories = set([category(tr) for tr in self.transfers_list])
-        return [
-            (cat, self.restricted_to(lambda tr: category(tr) == cat))
-            for cat in sorted(categories, key=sort_key)
-        ]
+        pass
 
     def total_transferred_volume(self):
         """Return the sum of all volumes from all transfers."""
-        return sum([transfer.volume for transfer in self.transfers_list])
+        pass
 
     def enforce_maximum_dispense_volume(self, max_dispense_volume):
         """Return a new picklist were every too-large dispense is broken down
@@ -183,4 +124,4 @@ class PickList:
         transfers in the different picklists, in the order in which they appear
         in the list.
         """
-        return sum(picklists_list, PickList([]))
+        pass

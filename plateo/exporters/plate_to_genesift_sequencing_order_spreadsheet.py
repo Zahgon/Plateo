@@ -38,10 +38,10 @@ def plate_to_genesift_sequencing_order_spreadsheet(
     new_plate = deepcopy(plate)
 
     def position_function(well):
-        return number_to_rowname(well.row) + "%02d" % well.column
+        pass
 
     def sample_function(well):
-        return sample_name_function(well) if well_filter(well) else None
+        pass
 
     new_plate.compute_data_field("Position", position_function)
     new_plate.compute_data_field("Sample", sample_function)

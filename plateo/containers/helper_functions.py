@@ -86,12 +86,7 @@ def index_to_wellname(index, num_wells, direction="row"):
 
 
 def shift_wellname(wellname, row_shift=0, column_shift=0):
-    letter, number = wellname[0], wellname[1:]
-    letter_rownum = rowname_to_number(letter)
-    new_letter_rownum = letter_rownum + row_shift
-    new_letter = number_to_rowname(new_letter_rownum)
-    new_number = str(int(number) + column_shift)
-    return new_letter + new_number
+    pass
 
 
 def infer_plate_size_from_wellnames(wellnames):
